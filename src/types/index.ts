@@ -18,8 +18,8 @@ export interface AnggotaWithGudep {
   statusAktif: string;
   statusVerifikasi: string;
   catatan: string | null;
-  createdAt: string | null;
-  updatedAt: string | null;
+  createdAt: Date | string | null;
+  updatedAt: Date | string | null;
 }
 
 export interface RekapStats {
