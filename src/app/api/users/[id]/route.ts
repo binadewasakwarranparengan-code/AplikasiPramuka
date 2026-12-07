@@ -18,7 +18,7 @@ export async function PATCH(
 
   const result = await db
     .update(users)
-    .set({ isActive: body.isActive, updatedAt: new Date().toISOString() })
+    .set({ isActive: body.isActive, updatedAt: new Date() })
     .where(eq(users.id, parseInt(id)))
     .returning();
 
