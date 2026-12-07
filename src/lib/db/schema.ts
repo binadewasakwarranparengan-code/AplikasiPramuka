@@ -1,65 +1,68 @@
-import { sqliteTable, text, integer } from "drizzle-orm/sqlite-core";
+import {
+  pgTable,
+  serial,
+  text,
+  integer,
+  boolean,
+  timestamp,
+} from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 
 // ============================================================
 // MASTER: PANGKALAN / GUGUS DEPAN
 // ============================================================
-export const pangkalanGudep = sqliteTable("pangkalan_gudep", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+export const pangkalanGudep = pgTable("pangkalan_gudep", {
+  id: serial("id").primaryKey(),
   nomorGudep: text("nomor_gudep"),
   namaPangkalan: text("nama_pangkalan").notNull(),
-  jenjangSatuan: text("jenjang_satuan").notNull(), // SD/MI, SMP/MTs, SMA/SMK/MA, Kwarran, dll
+  jenjangSatuan: text("jenjang_satuan").notNull(),
   desaKelurahan: text("desa_kelurahan"),
-  createdAt: text("created_at").default(sql`(datetime('now','localtime'))`),
-  updatedAt: text("updated_at").default(sql`(datetime('now','localtime'))`),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
 });
 
 // ============================================================
 // USERS / AKUN
 // ============================================================
-export const users = sqliteTable("users", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+export const users = pgTable("users", {
+  id: serial("id").primaryKey(),
   email: text("email").notNull().unique(),
   passwordHash: text("password_hash").notNull(),
   namaTampilan: text("nama_tampilan").notNull(),
-  role: text("role").notNull().default("operator_gudep"), // admin_kwarran | operator_gudep | viewer
+  role: text("role").notNull().default("operator_gudep"),
   gudepId: integer("gudep_id").references(() => pangkalanGudep.id),
-  isActive: integer("is_active", { mode: "boolean" }).notNull().default(true),
-  createdAt: text("created_at").default(sql`(datetime('now','localtime'))`),
-  updatedAt: text("updated_at").default(sql`(datetime('now','localtime'))`),
+  isActive: boolean("is_active").notNull().default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
 });
 
 // ============================================================
 // ANGGOTA DEWASA
 // ============================================================
-export const anggotaDewasa = sqliteTable("anggota_dewasa", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+export const anggotaDewasa = pgTable("anggota_dewasa", {
+  id: serial("id").primaryKey(),
   gudepId: integer("gudep_id")
     .notNull()
     .references(() => pangkalanGudep.id),
   nta: text("nta"),
   nik: text("nik"),
   namaLengkap: text("nama_lengkap").notNull(),
-  jenisKelamin: text("jenis_kelamin").notNull(), // L | P
+  jenisKelamin: text("jenis_kelamin").notNull(),
   tempatLahir: text("tempat_lahir"),
-  tanggalLahir: text("tanggal_lahir"), // YYYY-MM-DD
+  tanggalLahir: text("tanggal_lahir"),
   noHp: text("no_hp"),
   alamat: text("alamat"),
   jabatanKepramukaan: text("jabatan_kepramukaan").notNull(),
-  // Pembina | Pembantu Pembina | Andalan Ranting | Mabigus | Pelatih | Instruktur
   golonganBinaan: text("golongan_binaan"),
-  // Siaga | Penggalang | Penegak | Pandega | Kwarran
   jenjangKursus: text("jenjang_kursus").default("Non-Kursus"),
-  // Non-Kursus | KMD | KML | KPD | KPL | Orientasi
   tahunKursus: integer("tahun_kursus"),
-  statusAktif: text("status_aktif").notNull().default("aktif"), // aktif | nonaktif
+  statusAktif: text("status_aktif").notNull().default("aktif"),
   statusVerifikasi: text("status_verifikasi").notNull().default("draft"),
-  // draft | pending | verified | revisi
   catatan: text("catatan"),
   createdBy: integer("created_by").references(() => users.id),
   updatedBy: integer("updated_by").references(() => users.id),
-  createdAt: text("created_at").default(sql`(datetime('now','localtime'))`),
-  updatedAt: text("updated_at").default(sql`(datetime('now','localtime'))`),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
 });
 
 // ============================================================
