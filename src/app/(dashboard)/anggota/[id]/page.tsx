@@ -118,11 +118,11 @@ export default async function DetailAnggotaPage({
           <dl className="grid grid-cols-2 gap-4">
             <div>
               <dt className="text-xs text-gray-400">Dibuat</dt>
-              <dd className="text-xs text-gray-600">{a.createdAt ?? "-"}</dd>
+              <dd className="text-xs text-gray-600">{a.createdAt ? new Date(a.createdAt).toLocaleString("id-ID") : "-"}</dd>
             </div>
             <div>
               <dt className="text-xs text-gray-400">Diperbarui</dt>
-              <dd className="text-xs text-gray-600">{a.updatedAt ?? "-"}</dd>
+              <dd className="text-xs text-gray-600">{a.updatedAt ? new Date(a.updatedAt).toLocaleString("id-ID") : "-"}</dd>
             </div>
           </dl>
         </div>
