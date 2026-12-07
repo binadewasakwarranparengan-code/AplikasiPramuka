@@ -5,9 +5,10 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function formatTanggal(tanggal: string | null | undefined): string {
+export function formatTanggal(tanggal: string | Date | null | undefined): string {
   if (!tanggal) return "-";
   const date = new Date(tanggal);
+  if (isNaN(date.getTime())) return "-";
   return date.toLocaleDateString("id-ID", {
     day: "2-digit",
     month: "long",
@@ -15,9 +16,17 @@ export function formatTanggal(tanggal: string | null | undefined): string {
   });
 }
 
-export function hitungUmur(tanggalLahir: string | null | undefined): string {
+export function formatDateTime(dt: string | Date | null | undefined): string {
+  if (!dt) return "-";
+  const date = new Date(dt);
+  if (isNaN(date.getTime())) return "-";
+  return date.toLocaleString("id-ID");
+}
+
+export function hitungUmur(tanggalLahir: string | Date | null | undefined): string {
   if (!tanggalLahir) return "-";
   const lahir = new Date(tanggalLahir);
+  if (isNaN(lahir.getTime())) return "-";
   const sekarang = new Date();
   const umur = sekarang.getFullYear() - lahir.getFullYear();
   return `${umur} tahun`;
