@@ -49,7 +49,7 @@ export default async function DashboardPage() {
     })
     .from(pangkalanGudep)
     .leftJoin(anggotaDewasa, eq(anggotaDewasa.gudepId, pangkalanGudep.id))
-    .groupBy(pangkalanGudep.id)
+    .groupBy(pangkalanGudep.id, pangkalanGudep.namaPangkalan)
     .orderBy(sql`count(anggota_dewasa.id) desc`)
     .limit(8);
 
