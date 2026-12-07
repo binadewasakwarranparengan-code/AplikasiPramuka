@@ -71,7 +71,7 @@ export async function PUT(
   try {
     const result = await db
       .update(anggotaDewasa)
-      .set({ ...body, updatedBy: session.userId, updatedAt: new Date().toISOString() })
+      .set({ ...body, updatedBy: session.userId, updatedAt: new Date() })
       .where(eq(anggotaDewasa.id, parseInt(id)))
       .returning();
 
