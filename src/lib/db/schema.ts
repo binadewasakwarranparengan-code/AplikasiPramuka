@@ -6,7 +6,6 @@ import {
   boolean,
   timestamp,
 } from "drizzle-orm/pg-core";
-import { sql } from "drizzle-orm";
 
 // ============================================================
 // MASTER: PANGKALAN / GUGUS DEPAN
