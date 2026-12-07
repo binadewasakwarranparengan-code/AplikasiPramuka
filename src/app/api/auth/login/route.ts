@@ -31,15 +31,17 @@ export async function POST(request: NextRequest) {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
-      maxAge: 60 * 60 * 8, // 8 jam
+      maxAge: 60 * 60 * 8,
       path: "/",
     });
 
     return response;
   } catch (error) {
     console.error("Login error:", error);
+    // Tampilkan pesan error lebih detail untuk debug
+    const msg = error instanceof Error ? error.message : String(error);
     return NextResponse.json(
-      { message: "Terjadi kesalahan server" },
+      { message: "Terjadi kesalahan server", detail: msg },
       { status: 500 }
     );
   }
