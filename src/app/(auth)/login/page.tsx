@@ -43,12 +43,12 @@ export default function LoginPage() {
       <div className="w-full max-w-md">
         {/* Logo & Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-24 h-24 bg-yellow-400 rounded-full mb-4 shadow-lg overflow-hidden">
+          <div className="inline-flex items-center justify-center w-24 h-24 bg-white rounded-full mb-4 shadow-lg overflow-hidden border-4 border-yellow-400">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo-pramuka.jpg"
               alt="Logo Pramuka Kwarran Parengan"
-              className="w-full h-full object-cover rounded-full"
+              style={{ width: "100%", height: "100%", objectFit: "contain", objectPosition: "center" }}
             />
           </div>
           <h1 className="text-2xl font-bold text-white">Pramuka Kwarran Parengan</h1>
