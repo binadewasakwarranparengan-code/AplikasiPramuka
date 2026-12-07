@@ -1,12 +1,13 @@
-import { createClient } from "@libsql/client";
-import { drizzle } from "drizzle-orm/libsql";
+import { drizzle } from "drizzle-orm/postgres-js";
+import postgres from "postgres";
 import * as schema from "./schema";
-import path from "path";
 
-const DB_PATH = process.env.DATABASE_URL ?? "./pramuka.db";
-const url = DB_PATH.startsWith("file:") ? DB_PATH : `file:${path.resolve(DB_PATH)}`;
+const connectionString = process.env.DATABASE_URL!;
 
-const client = createClient({ url });
+// Untuk Supabase, gunakan connection pooling
+const client = postgres(connectionString, {
+  prepare: false, // Diperlukan untuk Supabase transaction pooler
+});
 
 export const db = drizzle(client, { schema });
 export type DB = typeof db;
