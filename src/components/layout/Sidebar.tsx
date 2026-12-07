@@ -40,12 +40,12 @@ export default function Sidebar({ role, namaTampilan, onClose }: SidebarProps) {
       {/* Logo */}
       <div className="p-5 border-b border-green-800">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-yellow-400 overflow-hidden flex-shrink-0 shadow">
+          <div className="w-10 h-10 rounded-full bg-white overflow-hidden flex-shrink-0 shadow border-2 border-yellow-400">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo-pramuka.jpg"
               alt="Logo Pramuka"
-              className="w-full h-full object-cover"
+              style={{ width: "100%", height: "100%", objectFit: "contain", objectPosition: "center" }}
             />
           </div>
           <div>
